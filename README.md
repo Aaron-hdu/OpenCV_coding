@@ -1,33 +1,82 @@
-# 机器视觉技术及应用 · OpenCV 实验作业
+# 机器视觉技术及应用 · OpenCV 实验 / Machine Vision OpenCV Labs
 
-本仓库收录使用 C++17 和 OpenCV 完成的课程练习，包括图像读写、像素操作，以及用连通域标记识别和统计图像中的目标。
+使用 **C++17 + OpenCV** 完成的课程实验，包括像素操作、连通域计数、Canny 边缘、霍夫线段与长边检测，以及照片和文档的倾斜矫正。每个项目均包含中英说明、源码和可直接运行的输入；结果图也保存在工程中。
 
-## 实验目录
+Course experiments in **C++17 + OpenCV**: pixel operations, connected-component counting, Canny edges, Hough segments and long edges, and photograph/document rectification. Every project includes bilingual documentation, source code and bundled input images. Generated results are included as well.
 
-| 源码 | 实验内容 | 输入与结果 |
-| --- | --- | --- |
-| [OpenCV_demo](OpenCV_demo/main.cpp)、[demo2](demo2/main.cpp) | 输出 OpenCV 版本，在窗口中显示 `Hello, OpenCV!` | 程序生成示例图像 |
-| [OpenCV_hw01](OpenCV_hw01/main.cpp) | 逐像素遍历彩色图像，将 B、G、R 三个通道的值分别减半 | [原图](OpenCV_hw01/gqwy.jpeg)，处理结果在窗口中显示 |
-| [OpenCV_test01](OpenCV_test01/main.cpp) | 识别暗色回形针，按面积和边界位置过滤噪点与黑边 | [输入图](OpenCV_test01/2181.png) · [结果图](OpenCV_test01/2181_counted.png) · **13 个回形针** |
-| [OpenCV_test02](OpenCV_test02/main.cpp) | 高斯平滑后提取亮色硬币，按面积过滤细小亮斑 | [输入图](OpenCV_test02/2183.png) · [结果图](OpenCV_test02/2183_counted.png) · **10 枚硬币** |
-| [OpenCV_test03](OpenCV_test03/main.cpp) | 提取暗色区域，通过面积、宽高比、填充率和边界位置筛选小圆孔 | [输入图](OpenCV_test03/2182.png) · [结果图](OpenCV_test03/2182_counted.png) · **4 个小孔** |
+## 实验目录 / Experiments
 
-## 连通域标记
+| 项目与说明 / Project & guide | 内容 / Topic | 输入 / Input | 结果 / Result |
+| --- | --- | --- | --- |
+| [OpenCV_demo](OpenCV_demo/README.md) | OpenCV 版本与绘图 / Version and drawing | 程序生成 / Generated | [hello.png](OpenCV_demo/hello.png) |
+| [demo2](demo2/README.md) | 独立环境检查示例 / Standalone environment check | 程序生成 / Generated | [hello.png](demo2/hello.png) |
+| [OpenCV_hw01](OpenCV_hw01/README.md) | BGR 通道减半 / Halve BGR channels | [gqwy.jpeg](OpenCV_hw01/gqwy.jpeg) | [gqwy_halved.png](OpenCV_hw01/gqwy_halved.png) |
+| [lab1-1](lab1-1/README.md) | 回形针连通域计数 / Paper-clip counting | [2181.png](lab1-1/2181.png) | [13 个 / 13 clips](lab1-1/2181_counted.png) |
+| [lab1-2](lab1-2/README.md) | 硬币连通域计数 / Coin counting | [2183.png](lab1-2/2183.png) | [10 枚 / 10 coins](lab1-2/2183_counted.png) |
+| [lab1-3](lab1-3/README.md) | 小圆孔连通域计数 / Small-hole counting | [2182.png](lab1-3/2182.png) | [4 个 / 4 holes](lab1-3/2182_counted.png) |
+| [lab2-1](lab2-1/README.md) | 霍夫线段检测 / Hough line segments | [3913.png](lab2-1/3913.png) | [有限线段 / Finite segments](lab2-1/05_segments.png) |
+| [lab2-2](lab2-2/README.md) | Canny 与霍夫长边检测 / Canny and Hough long edges | [3912.png](lab2-2/3912.png) | [Canny](lab2-2/04_canny.png) · [两条长边 / Two long edges](lab2-2/05_long_edges.png) |
+| [lab2-3](lab2-3/README.md) | 照片倾斜矫正 / Photograph deskewing | [3914.png](lab2-3/3914.png) | [矫正照片 / Corrected photo](lab2-3/03_corrected.png) |
+| [lab2-4](lab2-4/README.md) | 手册倾斜与透视矫正 / Manual deskewing and perspective rectification | [原始手册照片 / Manual photo](lab2-4/ac5e31b44b4248ff693175d636624f1c.jpg) | [矫正封面 / Rectified cover](lab2-4/03_corrected.png) |
 
-三个识别实验先读取灰度图，再用 Otsu 法二值化。硬币比背景亮，使用普通二值化。回形针和小孔比背景暗，使用反向二值化。
+实验编号、源码、窗口标题和文档链接使用一致的 `lab1-1`～`lab1-3`、`lab2-1`～`lab2-4` 名称。三个基础示例保留原目录名。
 
-标记采用手写的 **8 邻域两遍扫描法**。第一遍逐行扫描前景像素，检查已经扫描过的左、左上、上、右上四个位置，分配临时标签并用并查集记录等价关系。第二遍将等价标签统一并重新编号。随后按实验需要筛选连通域，统计数量，并把编号和检测标记保存到对应的 `*_counted.png` 中。
+Lab IDs, source messages, window titles and documentation links consistently use `lab1-1` through `lab1-3` and `lab2-1` through `lab2-4`. The three introductory examples retain their existing directory names.
 
-## 编译与运行
+## 编译与运行 / Build and run
 
-实验使用 macOS、Clang、C++17 和 Homebrew 安装的 OpenCV 5。每个目录中的 `main.cpp` 都是独立程序，请进入对应目录编译。以硬币识别为例，从仓库根目录运行：
+已在 **macOS + Clang + OpenCV 5.0.0** 环境验证。沿用 `pkg-config` 编译方法。从仓库根目录进入要运行的实验目录，例如：
+
+Verified with **macOS, Clang and OpenCV 5.0.0**. Use the existing `pkg-config` build method. From the repository root, enter the project directory, for example:
 
 ```bash
-cd OpenCV_test02
+cd lab2-1
 clang++ -std=c++17 main.cpp -o opencv_demo.out $(pkg-config --cflags --libs opencv5)
 ./opencv_demo.out
 ```
 
-如果将仓库克隆到其他路径，运行读图实验前，请将 `main.cpp` 中的 `folder` 改为对应实验目录的实际路径（末尾保留 `/`）。`OpenCV_hw01` 则需要修改 `imread` 中的图片路径。若系统的 `pkg-config` 包名为 `opencv4`，编译命令中的 `opencv5` 可相应替换。
+所有项目默认保存结果并退出；要查看 OpenCV 窗口，在编译后运行：
 
-在配置了相同 Homebrew 路径的 VS Code 中，也可以打开要运行的 `main.cpp`，选择 **编译并运行当前 OpenCV 实验** 任务。
+All projects save results and exit by default. To display OpenCV windows after compilation, run:
+
+```bash
+./opencv_demo.out --show
+```
+
+按任意键结束窗口预览。VS Code 中打开对应 `main.cpp`，选择 **编译并运行当前 OpenCV 实验** 任务，会编译并打开预览。请从对应实验目录运行程序，图片均使用相对路径，克隆到其他位置无需修改源码。基础示例及第二组实验依赖仓库中的 [common/vision_utils.hpp](common/vision_utils.hpp)，请保留完整仓库结构。
+
+Press any key in an OpenCV window to finish the preview. In VS Code, open a project's `main.cpp` and run the **编译并运行当前 OpenCV 实验** task to compile and preview it. Run programs from their own project directories. Image paths are relative, so cloning to a different location requires no source edits. Introductory examples and the second lab group use [common/vision_utils.hpp](common/vision_utils.hpp); keep the repository structure intact.
+
+若安装的是 OpenCV 4，将命令中的 `opencv5` 换成 `opencv4`；共享头文件已做版本条件处理。当前实际运行验证使用 OpenCV 5，未在 OpenCV 4 环境实测。VS Code 任务通过 PATH 查找 Clang 和 pkg-config，优先使用 `opencv5`，找不到时尝试 `opencv4`。
+
+For OpenCV 4, replace `opencv5` with `opencv4`; the shared header handles the version-specific geometry include. Runtime verification used OpenCV 5; OpenCV 4 has not been tested here. The VS Code task finds Clang and pkg-config through PATH, preferring `opencv5` and falling back to `opencv4`.
+
+从仓库根目录一次编译运行全部十个项目：
+
+Compile and run all ten projects from the repository root:
+
+```bash
+bash scripts/run_all.sh
+# 使用 OpenCV 4 / For OpenCV 4:
+OPENCV_PKG=opencv4 bash scripts/run_all.sh
+```
+
+脚本使用相同编译命令，并额外开启 `-Wall -Wextra`。源码、输入图片、结果图和 CSV 数据提交到 Git；本地可执行文件、调试符号和 `.DS_Store` 由 `.gitignore` 排除。
+
+The script uses the same compiler command with `-Wall -Wextra` enabled. Source, input images, result images and CSV data are tracked in Git. Local executables, debug symbols and `.DS_Store` are excluded by `.gitignore`.
+
+## 方法与输入说明 / Methods and input notes
+
+- **lab1：** 灰度化和 Otsu 二值化后，使用手写的 **8 邻域两遍扫描 + 并查集** 标记连通域，再按面积、形状和边界条件筛选。
+- **lab2-1 / lab2-2：** 附件是带黄色标记的课件截图。原图完整保留；程序裁出工件窗口，利用 HSV 掩膜和 Telea 修复去除黄色标注，再做高斯平滑、Canny 和霍夫检测。修复图是重建输入，不能等同于未标注的原始相机图。裁剪区域针对随附截图设置，换图时应调整。`lab2-1` 使用 `HoughLinesP` 输出线段端点；`lab2-2` 使用 `HoughLines` 输出两条长边的 rho/theta，并延伸到窗口边界。
+- **lab2-3：** 利用彩色照片与白边的差异提取轮廓，检测四角并通过透视变换恢复水平正方形照片。
+- **lab2-4：** 分割蓝色封面，检测四边形角点，通过透视变换恢复矩形封面。输出长宽由图像边长估计，未标定手册的真实尺寸或相机畸变。
+
+- **Lab 1:** Grayscale conversion and Otsu thresholding, followed by a handwritten **8-neighbor two-pass connected-component algorithm with union-find**, then area, shape and border filtering.
+- **lab2-1 / lab2-2:** The attachments are annotated slide screenshots. Original files are preserved. The programs crop the workpiece viewport, remove yellow overlays with an HSV mask and Telea inpainting, then apply Gaussian smoothing, Canny and Hough detection. The inpainted images are reconstructed inputs, not original unannotated camera frames. Crop coordinates are specific to the bundled screenshots. `lab2-1` uses `HoughLinesP` for finite endpoints; `lab2-2` uses `HoughLines` for two rho/theta long edges extended to the viewport boundaries.
+- **lab2-3:** Separate the colored photograph from its white padding, detect four corners, and apply a perspective transform to recover a level square image.
+- **lab2-4:** Segment the blue cover, detect its quadrilateral corners, and rectify it to a rectangle. Output dimensions are estimated from image edge lengths; physical dimensions and lens distortion are not calibrated.
+
+详细参数、输出列表和结果预览见各实验目录的中英 README。
+
+See each project's bilingual README for parameters, output files and result previews.

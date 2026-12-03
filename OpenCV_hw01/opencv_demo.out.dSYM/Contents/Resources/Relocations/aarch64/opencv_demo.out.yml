@@ -1,5 +1,0 @@
----
-triple:          'arm64-apple-darwin'
-binary-path:     opencv_demo.out
-relocations:     []
-...

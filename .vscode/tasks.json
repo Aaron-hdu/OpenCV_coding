@@ -7,7 +7,7 @@
             "command": "/bin/bash",
             "args": [
                 "-c",
-                "/usr/bin/clang++ -std=c++17 -g ./*.cpp -o opencv_demo.out $(/opt/homebrew/bin/pkg-config --cflags --libs /opt/homebrew/opt/opencv/lib/pkgconfig/opencv5.pc) && ./opencv_demo.out"
+                "if pkg-config --exists opencv5; then opencv_package=opencv5; elif pkg-config --exists opencv4; then opencv_package=opencv4; else echo \"找不到 OpenCV / OpenCV pkg-config package not found\" >&2; exit 1; fi; clang++ -std=c++17 -g ./*.cpp -o opencv_demo.out $(pkg-config --cflags --libs \"$opencv_package\") && ./opencv_demo.out --show"
             ],
             "options": {
                 "cwd": "${fileDirname}"
