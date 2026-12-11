@@ -10,7 +10,7 @@ if ! pkg-config --exists "$opencv_package"; then
     exit 1
 fi
 
-for project in OpenCV_demo demo2 OpenCV_hw01 lab1-1 lab1-2 lab1-3 lab2-1 lab2-2 lab2-3 lab2-4; do
+for project in OpenCV_demo demo2 OpenCV_hw01 lab1-1 lab1-2 lab1-3 lab2-1 lab2-2 lab2-3 lab2-4 lab3-1 lab3-2 lab3-3; do
     printf '\n[%s]\n' "$project"
     (
         cd "$repo_dir/$project"
